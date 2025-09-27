@@ -1,0 +1,35 @@
+{% extends "website/base.html" %}
+{% block title %}Login - MyShop{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5 col-lg-4">
+    <div class="card shadow-sm mt-5">
+      <div class="card-body">
+        <h4 class="card-title mb-3 text-center">Sign in to MyShop</h4>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            {{ form.username }}
+            {% if form.username.errors %}<div class="text-danger small">{{ form.username.errors.as_text }}</div>{% endif %}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            {{ form.password }}
+            {% if form.password.errors %}<div class="text-danger small">{{ form.password.errors.as_text }}</div>{% endif %}
+          </div>
+
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary">Login</button>
+          </div>
+        </form>
+
+        <div class="text-center mt-3">
+          <small class="text-muted">No account? Create one in admin or ask me to add signup.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

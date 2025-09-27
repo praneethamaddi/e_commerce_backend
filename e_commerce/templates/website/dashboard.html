@@ -1,0 +1,20 @@
+{% extends "website/base.html" %}
+{% block title %}Dashboard - MyShop{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-12">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h2>Dashboard</h2>
+      <div>
+        <a href="{% url 'products' %}" class="btn btn-outline-primary">View Products</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Welcome, {{ user.first_name|default:user.username }}</h5>
+        <p class="card-text">This is your dashboard. Use the navigation to browse products and manage your cart.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
